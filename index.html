@@ -1,0 +1,39 @@
+
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <title>C.entry Security Scan Test</title>
+</head>
+<body>
+
+    <h1>セキュリティ診断テスト</h1>
+    <p>診断ツールの検証専用ページです。</p>
+
+    <!-- TEST 01: 安全なコード -->
+    <script>
+        const message = "Security Scan Test";
+        console.log(message);
+    </script>
+
+    <!-- TEST 02: evalの検出テスト -->
+    <template>
+        <script>
+            function testEval(value) {
+                eval(value);
+            }
+        </script>
+    </template>
+
+    <!-- TEST 03: XSSの検出テスト -->
+    <template>
+        <script>
+            function testXSS() {
+                const input = window.location.hash;
+                document.body.innerHTML = input;
+            }
+        </script>
+    </template>
+
+</body>
+</html>
